@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { Calculator, TrendingUp, TrendingDown, DollarSign, Percent, RefreshCcw, Info } from "lucide-react";
+import { Calculator, TrendingUp, TrendingDown, IndianRupee, Percent, RefreshCcw, Info } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { Tooltip as UiTooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
@@ -68,9 +68,9 @@ export default function Home() {
   }, [costPrice, sellingPrice, quantity, taxRate, fixedCosts]);
 
   const formatCurrency = (val: number) => {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('en-IN', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'INR',
       minimumFractionDigits: 2
     }).format(val);
   };
@@ -140,7 +140,7 @@ export default function Home() {
               <div className="space-y-2">
                 <Label htmlFor="cost-price" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Cost Price</Label>
                 <div className="relative">
-                  <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <IndianRupee className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input 
                     id="cost-price" 
                     type="number" 
@@ -156,7 +156,7 @@ export default function Home() {
               <div className="space-y-2">
                 <Label htmlFor="selling-price" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Selling Price</Label>
                 <div className="relative">
-                  <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <IndianRupee className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input 
                     id="selling-price" 
                     type="number" 
@@ -197,7 +197,7 @@ export default function Home() {
                   </TooltipProvider>
                 </div>
                 <div className="relative">
-                  <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <IndianRupee className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input 
                     id="fixed-costs" 
                     type="number" 
